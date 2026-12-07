@@ -144,7 +144,7 @@ void game_tick(Game *g)
 
     if (++g->sun_timer >= PASSIVE_SUN_TICKS) {
         g->sun_timer = 0;
-        g->player.sun += PASSIVE_SUN;
+        g->sun += PASSIVE_SUN;
     }
 
     spawn_update(g);

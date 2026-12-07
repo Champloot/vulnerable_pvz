@@ -20,7 +20,7 @@ NC_CFLAGS := $(shell pkg-config --cflags ncursesw 2>/dev/null)
 CFLAGS  ?= -std=c11 -Wall -Wextra -O0 -g
 CFLAGS  += -D_POSIX_C_SOURCE=200809L -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 -Wno-format-security $(NC_CFLAGS)
 
-CORE    := src/alloc.c src/game.c src/garden.c src/entities.c src/player.c src/progress.c
+CORE    := src/alloc.c src/game.c src/garden.c src/entities.c src/player.c src/progress.c src/save.c
 UI      := src/ui.c src/main.c
 HEADERS := $(wildcard src/*.h)
 
@@ -47,10 +47,16 @@ build/exploit_day%: tests/exploit_day%.c tests/harness.h $(CORE) $(HEADERS)
 	$(CC) $(CFLAGS) $(ASAN) -Isrc -o $@ $< $(CORE)
 
 check:
-	@./checks/check.sh $(DAY)
+	@./checks/check.sh $(N)
+
+report:
+	@./checks/report.sh $(N)
+
+submit:
+	@./checks/submit.sh $(REPORT)
 
 hint:
-	@./checks/hint.sh $(DAY)
+	@./checks/hint.sh $(N)
 
 sast:
 	@./checks/sast_report.sh
