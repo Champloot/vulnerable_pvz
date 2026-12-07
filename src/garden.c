@@ -27,10 +27,22 @@ char plant_glyph(int type)
     return PLANTS[type].glyph;
 }
 
-/* Лежит ли клетка (row, col) в пределах грядки. */
+/*
+ * A2 (CWE-193 → CWE-787) — off-by-one. ИСПРАВЛЕНО.
+ *
+ * Было:   ... && col >= 0 && col <= GRID_COLS;
+ * Проблема: массив grid[r] имеет GRID_COLS клеток, допустимые индексы
+ *   0..GRID_COLS-1. Сравнение `col <= GRID_COLS` пропускало col ==
+ *   GRID_COLS — первую клетку ЗА концом ряда. Запись туда (посадка,
+ *   garden_plant) попадала в соседнее поле структуры Game — reward_mult,
+ *   и награда за победу вырастала в разы. Игрок фармил монеты и улетал
+ *   в Золотой огород без тысячи честных побед (нарушение целостности).
+ * Исправление: строгое `col < GRID_COLS` — индекс не достигает размера
+ *   массива.
+ */
 bool garden_in_bounds(int row, int col)
 {
-    return row >= 0 && row < GRID_ROWS && col >= 0 && col <= GRID_COLS;
+    return row >= 0 && row < GRID_ROWS && col >= 0 && col < GRID_COLS;
 }
 
 /*
