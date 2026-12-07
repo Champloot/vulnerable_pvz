@@ -115,7 +115,7 @@ typedef struct {
 #define FIRE_TICKS          15
 #define PEA_SPEED           5
 #define PEA_DAMAGE          20
-#define ZOMBIE_STEP_TICKS   2
+#define ZOMBIE_STEP_TICKS   4  /* выше = зомби медленнее */
 #define ZOMBIE_BITE         4
 
 /* game.c */
