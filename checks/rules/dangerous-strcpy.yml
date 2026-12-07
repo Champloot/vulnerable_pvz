@@ -1,0 +1,16 @@
+# Копирование строки без ограничения длины в буфер фиксированного размера.
+rules:
+  - id: unbounded-string-copy
+    languages: [c]
+    severity: ERROR
+    message: >-
+      Копирование строки без учёта размера приёмника. Если источник длиннее
+      буфера, лишние байты перезапишут соседние данные (CWE-120). Используйте
+      snprintf(dst, sizeof dst, "%s", src) или явную проверку длины.
+    metadata:
+      cwe: "CWE-120: Buffer Copy without Checking Size of Input"
+    pattern-either:
+      - pattern: strcpy($DST, $SRC)
+      - pattern: strcat($DST, $SRC)
+      - pattern: gets($DST)
+      - pattern: sprintf($DST, ...)

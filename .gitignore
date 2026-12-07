@@ -1,0 +1,8 @@
+pvz
+pvz-asan
+build/
+reports/
+.progress
+save.dat
+.save_key
+*.plist

@@ -1,0 +1,29 @@
+# Собственное правило Semgrep: проверка границ массива «на единицу шире».
+#
+# Стандартные правила cppcheck/flawfinder такого не находят: индекс
+# приходит из ввода игрока, и анализатор не знает его значений.
+# Зато шаблон ошибки узнаваем по коду: сравнение индекса с РАЗМЕРОМ
+# массива через <= (или > вместо >=) пропускает индекс, равный размеру,
+# то есть первый элемент ЗА концом массива.
+rules:
+  - id: bounds-check-off-by-one
+    languages: [c]
+    severity: ERROR
+    message: >-
+      Проверка границы `$IDX ... $SIZE` пропускает индекс, равный размеру
+      массива ($SIZE), — это обращение за конец массива (off-by-one,
+      CWE-193 → CWE-787). Для массива T a[$SIZE] допустимы индексы
+      0..$SIZE-1: используйте `< $SIZE` (или `>= $SIZE` для отказа).
+    metadata:
+      cwe: "CWE-193: Off-by-one Error"
+      category: security
+    patterns:
+      - pattern-either:
+          - pattern: $IDX <= $SIZE
+          - pattern: $SIZE >= $IDX
+          - pattern: $IDX > $SIZE
+          - pattern: $SIZE < $IDX
+      # «размер» — константа вида GRID_COLS, GRID_ROWS, *_LEN, *_SIZE, *_COUNT
+      - metavariable-regex:
+          metavariable: $SIZE
+          regex: ^(GRID_(ROWS|COLS)|[A-Z_]*_(LEN|SIZE|COUNT))$

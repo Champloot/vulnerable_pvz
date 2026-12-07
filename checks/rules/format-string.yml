@@ -1,0 +1,24 @@
+# Строка формата, которая не является литералом.
+rules:
+  - id: non-literal-format-string
+    languages: [c]
+    severity: ERROR
+    message: >-
+      Строка формата `$FMT` — не литерал. Если в неё попадут данные
+      пользователя, спецификаторы %p/%s/%n позволят читать и писать память
+      процесса (CWE-134). Передавайте данные аргументом: $F(..., "%s", $FMT).
+    metadata:
+      cwe: "CWE-134: Use of Externally-Controlled Format String"
+    patterns:
+      - pattern-either:
+          - pattern: printf($FMT)
+          - pattern: fprintf($S, $FMT)
+          - pattern: snprintf($B, $N, $FMT)
+          - pattern: sprintf($B, $FMT)
+          - pattern: printw($FMT)
+          - pattern: mvprintw($Y, $X, $FMT)
+          - pattern: wprintw($W, $FMT)
+      - metavariable-pattern:
+          metavariable: $FMT
+          patterns:
+            - pattern-not: '"..."'
