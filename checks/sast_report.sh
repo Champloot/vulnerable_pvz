@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# sast_report.sh — прогнать все SAST-инструменты и сложить отчёты в reports/.
-# Пригодится для раздела «варианты тестирования»: видно, кто что находит.
+# make sast — все SAST-инструменты, отчёты в reports/.
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 2

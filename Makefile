@@ -1,22 +1,10 @@
-# Огород против нежити — уязвимый тренажёр.
-#
-#   make              собрать игру (./pvz)
-#   make run          собрать и запустить
-#   make check DAY=N  проверить, закрыта ли уязвимость дня N (SAST + эксплойт)
-#   make check        проверить все дни
-#   make hint DAY=N   взять подсказку (стоит очков)
-#   make sast         прогнать все SAST-инструменты, отчёты в reports/
-#   make asan         собрать игру с AddressSanitizer (./pvz-asan)
-#   make clean
+# make | make run | make sast | make check [N=k] | make report N=k | make submit REPORT=… | make hint N=k | make balance
 
 CC      ?= gcc
 NCURSES := $(shell pkg-config --libs ncursesw 2>/dev/null || echo -lncursesw)
 NC_CFLAGS := $(shell pkg-config --cflags ncursesw 2>/dev/null)
 
-# Защиты компилятора, которые «закрыли» бы уязвимости за игрока, выключены
-# намеренно: _FORTIFY_SOURCE поймал бы переполнение в strcpy (день 1), а
-# -Werror=format-security не дал бы собрать уязвимость форматной строки
-# (день 5). На NixOS их включает обёртка компилятора — см. flake.nix.
+# Fortify и format-security выключены намеренно: иначе компилятор закроет A1/A5 за игрока.
 CFLAGS  ?= -std=c11 -Wall -Wextra -O0 -g
 CFLAGS  += -D_POSIX_C_SOURCE=200809L -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 -Wno-format-security $(NC_CFLAGS)
 

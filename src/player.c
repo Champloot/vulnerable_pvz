@@ -1,6 +1,4 @@
-/*
- * player.c — садовник: имя и табличка с именем в HUD.
- */
+/* Имя садовника и табличка в HUD. */
 #include "game.h"
 #include "save.h"
 
@@ -19,10 +17,7 @@ int player_format_nameplate(const Player *p, char *out, size_t n)
     return snprintf(out, n, p->name);
 }
 
-/*
- * Табличка для HUD. Заодно сообщает, доступен ли ключ подписи
- * сохранений: если нет — HUD предупредит, что прогресс не сохранится.
- */
+/* Табличка для HUD; true, если ключ подписи сохранений доступен. */
 bool hud_nameplate(const Player *p, char *out, size_t n)
 {
     const char *key = save_key();

@@ -1,6 +1,4 @@
-/*
- * garden.c — грядки: где можно сажать, сколько стоит растение.
- */
+/* Грядка: границы поля, посадка, цены растений. */
 #include "game.h"
 
 static const struct {
@@ -33,10 +31,7 @@ bool garden_in_bounds(int row, int col)
     return row >= 0 && row < GRID_ROWS && col >= 0 && col <= GRID_COLS;
 }
 
-/*
- * Посадить растение. Возвращает NULL при успехе или текст ошибки
- * для строки сообщений.
- */
+/* Посадить растение: NULL при успехе, иначе текст ошибки. */
 const char *garden_plant(Game *g, int row, int col, PlantType type)
 {
     if (!garden_in_bounds(row, col))
