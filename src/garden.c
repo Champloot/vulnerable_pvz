@@ -1,6 +1,4 @@
-/*
- * garden.c — грядки: где можно сажать, сколько стоит растение.
- */
+/* Грядка: границы поля, посадка, цены растений. */
 #include "game.h"
 
 static const struct {
@@ -27,28 +25,16 @@ char plant_glyph(int type)
     return PLANTS[type].glyph;
 }
 
-/*
- * A2 (CWE-193 → CWE-787) — off-by-one. ИСПРАВЛЕНО.
- *
- * Было:   ... && col >= 0 && col <= GRID_COLS;
- * Проблема: массив grid[r] имеет GRID_COLS клеток, допустимые индексы
- *   0..GRID_COLS-1. Сравнение `col <= GRID_COLS` пропускало col ==
- *   GRID_COLS — первую клетку ЗА концом ряда. Запись туда (посадка,
- *   garden_plant) попадала в соседнее поле структуры Game — reward_mult,
- *   и награда за победу вырастала в разы. Игрок фармил монеты и улетал
- *   в Золотой огород без тысячи честных побед (нарушение целостности).
- * Исправление: строгое `col < GRID_COLS` — индекс не достигает размера
- *   массива.
- */
+/* Лежит ли клетка (row, col) в пределах грядки. */
 bool garden_in_bounds(int row, int col)
 {
+    /* ИСПРАВЛЕНО A2 (CWE-193/787). Было col <= GRID_COLS: пропускало индекс 9 —
+     * клетку за концом ряда. Посадка туда писала в reward_coins/reward_mult →
+     * награда за победу ×сотни. Стало: строгое col < GRID_COLS. */
     return row >= 0 && row < GRID_ROWS && col >= 0 && col < GRID_COLS;
 }
 
-/*
- * Посадить растение. Возвращает NULL при успехе или текст ошибки
- * для строки сообщений.
- */
+/* Посадить растение: NULL при успехе, иначе текст ошибки. */
 const char *garden_plant(Game *g, int row, int col, PlantType type)
 {
     if (!garden_in_bounds(row, col))

@@ -1,13 +1,5 @@
 #!/usr/bin/env bash
-# submit.sh — триаж отчёта, как команда разработчиков в bug bounty.
-#   make submit REPORT=reports/bug-A3-....md
-#
-# Автоматический вердикт, как на HackerOne:
-#   Resolved     актив в scope + есть трофей (импакт доказан в игре) + не дубль
-#                -> выплата по severity актива, записывается в .progress
-#   Duplicate    отчёт по этому активу уже принимался -> 0
-#   Informative  актив в scope, но трофея нет -> 0
-#   N/A          актив вне scope A1..A5 -> 0 и -20 к репутации
+# make submit REPORT=… — триаж: Resolved (выплата) / Duplicate / Informative (нет трофея) / N/A (вне scope, −20 репутации).
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 2

@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# report.sh — создать черновик отчёта об уязвимости.
-#   make report N=3   -> reports/bug-A3-<дата>.md по шаблону
+# make report N=k — шаблон отчёта в reports/.
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 2

@@ -61,11 +61,7 @@ void progress_load(Progress *pr)
     fclose(f);
 }
 
-/*
- * Сохранить то, что меняет игра (победы, трофеи, lastsave).
- * Поля, которые пишут скрипты (bounty, fixed, hints, rep), берём с диска:
- * пока шла игра, их мог обновить make check / make submit.
- */
+/* Пишем поля игры; поля скриптов (bounty, fixed, hints, rep) берём с диска. */
 void progress_save(const Progress *pr)
 {
     Progress disk;
