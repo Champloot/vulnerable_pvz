@@ -26,7 +26,7 @@ HEADERS := $(wildcard src/*.h)
 
 ASAN    := -fsanitize=address -fno-omit-frame-pointer
 
-.PHONY: all run asan check hint sast clean
+.PHONY: all run asan check hint sast clean balance report submit
 
 all: pvz
 
@@ -45,6 +45,14 @@ run: pvz
 build/exploit_day%: tests/exploit_day%.c tests/harness.h $(CORE) $(HEADERS)
 	@mkdir -p build
 	$(CC) $(CFLAGS) $(ASAN) -Isrc -o $@ $< $(CORE)
+
+# Симуляция баланса: бот-«честный игрок» проходит дни по 50 раз.
+build/balance_sim: tools/balance_sim.c $(CORE) $(HEADERS)
+	@mkdir -p build
+	$(CC) $(CFLAGS) -O2 -Isrc -o $@ tools/balance_sim.c $(CORE)
+
+balance: build/balance_sim
+	@./build/balance_sim $(N)
 
 check:
 	@./checks/check.sh $(N)

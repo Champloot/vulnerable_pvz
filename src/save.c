@@ -105,7 +105,7 @@ SaveStatus profile_load(Profile *pf, uint64_t *hash_out)
 
         line[strcspn(line, "\n")] = '\0';
         if (strncmp(line, "name=", 5) == 0)
-            snprintf(tmp.name, sizeof tmp.name, "%s", line + 5);
+            snprintf(tmp.name, sizeof tmp.name, "%.63s", line + 5);
         else if (strncmp(line, "coins=", 6) == 0)
             tmp.coins = atoi(line + 6);
         else if (strncmp(line, "wins=", 5) == 0)

@@ -25,7 +25,7 @@ static const struct {
             "Новое растение — Самонаводчик [4]. Его горох запоминает цель\n"
             "и летит точно в неё. Зомби с вёдрами стали чаще." },
     [4] = { "Бесконечная ночь",
-            "Ночная смена: огород уже засажен стрелками. Продержись 2 минуты.\n"
+            "Ночная смена: огород уже засажен стрелками. Продержись 90 секунд.\n"
             "Следи за шкалой «Память» — огород не резиновый." },
     [5] = { "Последний рубеж",
             "Финальная волна обычной кампании. Дальше — только Золотой огород,\n"
@@ -76,21 +76,21 @@ void game_init(Game *g, int day, const char *player_name, int coins)
 
     switch (day) {
     case 1:
-        g->to_spawn = 8;  g->spawn_interval = 80; g->bucket_chance = 0;
+        g->to_spawn = 10;  g->spawn_interval = 55; g->bucket_chance = 0;
         break;
     case 2:
-        g->to_spawn = 12; g->spawn_interval = 65; g->bucket_chance = 10;
+        g->to_spawn = 14; g->spawn_interval = 45; g->bucket_chance = 10;
         break;
     case 3:
-        g->to_spawn = 16; g->spawn_interval = 55; g->bucket_chance = 25;
+        g->to_spawn = 18; g->spawn_interval = 40; g->bucket_chance = 25;
         g->sun = 300;
         break;
     case 4:
         /* выживание: огород засажен заранее, стрелки нервные */
         g->to_spawn       = 1000;
-        g->spawn_interval = 110;
+        g->spawn_interval = 70;
         g->bucket_chance  = 15;
-        g->survive_ticks  = 120 * TICKS_PER_SECOND;
+        g->survive_ticks  = 90 * TICKS_PER_SECOND;
         g->fire_interval  = 7;
         for (int r = 0; r < GRID_ROWS; r++) {
             g->grid[r][0] = (Cell){ PLANT_SUNFLOWER, plant_max_hp(PLANT_SUNFLOWER), 0 };
@@ -99,7 +99,7 @@ void game_init(Game *g, int day, const char *player_name, int coins)
         }
         break;
     case 5:
-        g->to_spawn = 20; g->spawn_interval = 45; g->bucket_chance = 35;
+        g->to_spawn = 24; g->spawn_interval = 32; g->bucket_chance = 35;
         g->sun = 300;
         break;
     default: /* GOLDEN_LEVEL */

@@ -107,15 +107,15 @@ typedef struct {
 } Game;
 
 /* ---- параметры баланса ---- */
-#define START_SUN           150
+#define START_SUN           300
 #define PASSIVE_SUN         25
-#define PASSIVE_SUN_TICKS   70
+#define PASSIVE_SUN_TICKS   40
 #define SUNFLOWER_SUN       25
-#define SUNFLOWER_TICKS     100
+#define SUNFLOWER_TICKS     60
 #define FIRE_TICKS          15
 #define PEA_SPEED           5
 #define PEA_DAMAGE          20
-#define ZOMBIE_STEP_TICKS   4  /* выше = зомби медленнее */
+#define ZOMBIE_STEP_TICKS   3  /* выше = зомби медленнее */
 #define ZOMBIE_BITE         4
 
 /* game.c */

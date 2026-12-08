@@ -10,10 +10,10 @@ static const struct {
     char glyph;
 } PLANTS[PLANT_COUNT] = {
     [PLANT_NONE]      = { "пусто",        0,    0,    '.' },
-    [PLANT_SHOOTER]   = { "Стрелок",      100,  100,  'P' },
+    [PLANT_SHOOTER]   = { "Стрелок",      75,  100,  'P' },
     [PLANT_SUNFLOWER] = { "Подсолнух",    50,   80,   '*' },
     [PLANT_WALL]      = { "Стена-орех",   50,   1200, '#' },
-    [PLANT_HOMING]    = { "Самонаводчик", 175,  100,  'H' },
+    [PLANT_HOMING]    = { "Самонаводчик", 125,  100,  'H' },
 };
 
 int plant_cost(PlantType type) { return PLANTS[type].cost; }
