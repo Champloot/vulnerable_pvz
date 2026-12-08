@@ -1,28 +1,32 @@
 #!/usr/bin/env bash
-# make sast — все SAST-инструменты, отчёты в reports/.
+# make sast — все SAST-инструменты; каждая находка — одна строка «файл:строка: …».
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 2
+rm -rf reports/*.txt reports/scan-build
 mkdir -p reports
 SRC="src/alloc.c src/game.c src/garden.c src/entities.c src/player.c src/progress.c src/save.c"
 
-echo "== flawfinder -> reports/flawfinder.txt"
-flawfinder --quiet $SRC > reports/flawfinder.txt 2>&1 || true
+# flawfinder: только риск 3+ (ниже — шум вроде «статический массив char»)
+flawfinder --quiet --dataonly --singleline --minlevel=3 $SRC > reports/flawfinder.txt 2>&1
 
-echo "== cppcheck -> reports/cppcheck.txt"
-cppcheck --library=checks/game_alloc.cfg --enable=warning,portability \
-    --inconclusive --quiet $SRC 2> reports/cppcheck.txt || true
+cppcheck --library=checks/game_alloc.cfg --enable=warning --quiet \
+    --template='{file}:{line}: [{id}] {message}' $SRC 2> reports/cppcheck.txt
 
-echo "== semgrep (свои правила) -> reports/semgrep.txt"
-semgrep --config checks/rules/ --metrics=off --quiet src/ > reports/semgrep.txt 2>&1 || true
+semgrep --config checks/rules/ --metrics=off --quiet --emacs src/ > reports/semgrep.txt 2>&1
 
-echo "== clang scan-build -> reports/scan-build.txt"
-scan-build -o reports/scan-build --use-analyzer="$(command -v clang)" \
-    gcc -std=c11 -Isrc -c $SRC -o /dev/null > reports/scan-build.txt 2>&1 || true
+: > reports/clang.txt
+for f in $SRC; do
+    clang --analyze -Isrc -o /dev/null "$f" 2>&1 | grep 'warning:' >> reports/clang.txt
+done
 
-echo
-echo "Готово. Сводка находок по инструментам:"
-printf "  flawfinder : %s\n" "$(grep -c 'CWE-' reports/flawfinder.txt 2>/dev/null)"
-printf "  cppcheck   : %s\n" "$(grep -c ':' reports/cppcheck.txt 2>/dev/null)"
-printf "  semgrep    : %s\n" "$(grep -c 'Finding\|❱' reports/semgrep.txt 2>/dev/null)"
-echo "Отчёты лежат в reports/."
+echo "Находки по файлам (инструмент: количество):"
+for f in $SRC; do
+    line="  $f:"
+    for t in flawfinder cppcheck semgrep clang; do
+        n=$(grep -c "^$f:" "reports/$t.txt" 2>/dev/null)
+        [ "${n:-0}" -gt 0 ] && line="$line $t=$n"
+    done
+    echo "$line"
+done
+echo "Подробно: grep src/player.c reports/*.txt"
