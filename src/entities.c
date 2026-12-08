@@ -18,9 +18,9 @@ Zombie *zombie_spawn(Game *g, int row, ZombieType type)
     z->x          = GRID_COLS * CELL_UNITS + CELL_UNITS / 2; /* чуть правее поля */
     z->type       = type;
     switch (type) {
-    case ZOMBIE_BUCKET: z->hp = 500; z->reward = 30;  break;
+    case ZOMBIE_BUCKET: z->hp = 350; z->reward = 30;  break;
     case ZOMBIE_GOLDEN: z->hp = 300; z->reward = 500; break;
-    default:            z->hp = 200; z->reward = 10;  break;
+    default:            z->hp = 140; z->reward = 10;  break;
     }
     z->move_timer = 0;
     z->next       = g->zombies;
